@@ -99,19 +99,13 @@
   .nota{margin-top:1.2rem;font-size:.82rem;color:var(--mut)}
 
   /* ESTRUTURA */
-  .mosaico{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:.8rem;margin-bottom:1rem}
-  .mosaico figure{position:relative;border-radius:12px;overflow:hidden;min-height:260px;background:var(--s1)}
-  .mosaico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .mosaico{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.6rem;align-items:start}
+  .mcol{display:flex;flex-direction:column;gap:.8rem}
+  .mosaico figure{position:relative;border-radius:12px;overflow:hidden;background:var(--s1)}
+  .mosaico img{width:100%;height:auto;display:block;transition:transform .5s}
   .mosaico figure:hover img{transform:scale(1.04)}
   .mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;background:linear-gradient(transparent,rgba(11,11,12,.9));font:900 1.5rem/1 var(--disp);text-transform:uppercase}
-  .mosaico .alta{grid-row:span 2}
-  @media(max-width:760px){.mosaico{grid-template-columns:1fr 1fr}.mosaico .alta{grid-row:auto;grid-column:span 2;min-height:300px}}
-  .subtit{font:900 2rem/1 var(--disp);text-transform:uppercase;margin:2.2rem 0 1rem}
-  .equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.6rem}
-  .equipe figure{border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:var(--s1)}
-  .equipe img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
-  .mosaico figure:nth-child(4) img{object-position:75% 40%}
-  @media(max-width:760px){.equipe{grid-template-columns:1fr 1fr}}
+  @media(max-width:760px){.mosaico{display:block;column-count:2;column-gap:.6rem}.mcol{display:contents}.mosaico figure{break-inside:avoid;margin-bottom:.6rem}.mosaico figcaption{font-size:1.1rem;padding:1.6rem .7rem .6rem}}
   .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
   .grade div{background:var(--bg);padding:1.5rem}
   .grade h3{font-size:1.6rem;font-weight:900;margin-bottom:.4rem}
@@ -213,18 +207,19 @@
       <h2 class="tit">O que tem <em>lá dentro</em></h2>
       <p class="lead">Estrutura completa e equipamentos novos chegando todo mês.</p>
       <div class="mosaico">
-        <figure class="alta"><img src="./f-leg.jpg" alt="Aluno na cadeira de leg press" loading="lazy"><figcaption>Equipamentos novos</figcaption></figure>
-        <figure><img src="./f-peito.jpg" alt="Aluno treinando peito na máquina" loading="lazy"><figcaption>Musculação</figcaption></figure>
-        <figure><img src="./f-kids.jpg" alt="Professor orientando criança no treino" loading="lazy"><figcaption>Espaço kids</figcaption></figure>
-        <figure><img src="./f-agacha.jpg" alt="Aluna agachando com halter" loading="lazy"><figcaption>Treino orientado</figcaption></figure>
-        <figure><img src="./f-salao.jpg" alt="Salão de musculação" loading="lazy"><figcaption>Salão amplo</figcaption></figure>
-      </div>
-      <h3 class="subtit">Quem treina com você</h3>
-      <div class="equipe">
-        <figure><img src="./f-prof4.jpg" alt="Professora da equipe" loading="lazy"></figure>
-        <figure><img src="./f-prof2.jpg" alt="Professor da equipe" loading="lazy"></figure>
-        <figure><img src="./f-prof1.jpg" alt="Professora da equipe" loading="lazy"></figure>
-        <figure><img src="./f-prof5.jpg" alt="Professor da equipe" loading="lazy"></figure>
+        <div class="mcol">
+          <figure><img src="./f-leg.jpg" alt="Aluno no leg press" loading="lazy"><figcaption>Equipamentos novos</figcaption></figure>
+          <figure><img src="./f-agacha.jpg" alt="Aluna agachando com halter" loading="lazy"><figcaption>Treino orientado</figcaption></figure>
+        </div>
+        <div class="mcol">
+          <figure><img src="./f-salao.jpg" alt="Salão de musculação" loading="lazy"><figcaption>Salão amplo</figcaption></figure>
+          <figure><img src="./f-logo.jpg" alt="Fachada interna com a logo da rede" loading="lazy"></figure>
+        </div>
+        <div class="mcol">
+          <figure><img src="./f-peito.jpg" alt="Aluno treinando peito na máquina" loading="lazy"><figcaption>Musculação</figcaption></figure>
+          <figure><img src="./f-kids.jpg" alt="Professor orientando criança no treino" loading="lazy"><figcaption>Espaço kids</figcaption></figure>
+          <figure><img src="./f-prof2.jpg" alt="Professor da equipe de braços cruzados" loading="lazy"><figcaption>Professor do lado</figcaption></figure>
+        </div>
       </div>
       <div class="grade">
         <div><div class="n">17</div><h3>Anos de história</h3><p>A unidade de Piúma está há 17 anos na vida da cidade.</p></div>
