@@ -106,6 +106,11 @@
   .mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;background:linear-gradient(transparent,rgba(11,11,12,.9));font:900 1.5rem/1 var(--disp);text-transform:uppercase}
   .mosaico .alta{grid-row:span 2}
   @media(max-width:760px){.mosaico{grid-template-columns:1fr 1fr}.mosaico .alta{grid-row:auto;grid-column:span 2;min-height:300px}}
+  .subtit{font:900 2rem/1 var(--disp);text-transform:uppercase;margin:2.2rem 0 1rem}
+  .equipe{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.6rem}
+  .equipe figure{border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:var(--s1)}
+  .equipe img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+  @media(max-width:760px){.equipe{grid-template-columns:1fr 1fr}}
   .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
   .grade div{background:var(--bg);padding:1.5rem}
   .grade h3{font-size:1.6rem;font-weight:900;margin-bottom:.4rem}
@@ -176,7 +181,7 @@
       </div>
       <div class="pills" id="pillsHero"></div>
     </div>
-    <div class="foto"><img src="./mbs-ia-sala.jpg" alt="Sala de musculação" fetchpriority="high"><span><b>4 unidades</b>Piúma, Marataízes, Anchieta e Iriri</span></div>
+    <div class="foto"><img src="./f-hero.jpg" alt="Sala de musculação" fetchpriority="high"><span><b>4 unidades</b>Piúma, Marataízes, Anchieta e Iriri</span></div>
     </div>
   </div>
 
@@ -207,13 +212,19 @@
       <h2 class="tit">O que tem <em>lá dentro</em></h2>
       <p class="lead">Estrutura completa e equipamentos novos chegando todo mês.</p>
       <div class="mosaico">
-        <figure class="alta"><img src="./mbs-ia-acao.jpg" alt="Treino de força" loading="lazy"><figcaption>Musculação e pesos livres</figcaption></figure>
-        <figure><img src="./professor.jpg" alt="Professor orientando aluno no treino" loading="lazy"><figcaption>Professor do lado</figcaption></figure>
-        <figure><img src="./mbs-ia-treino.jpg" alt="Treinador orientando aluno" loading="lazy"><figcaption>Treino com orientação</figcaption></figure>
-        <figure><img src="./treinador.jpg" alt="Treinador sorrindo na academia" loading="lazy"><figcaption>Time que acolhe</figcaption></figure>
-        <figure><img src="./mbs-ia-funcional.jpg" alt="Área de treino funcional" loading="lazy"><figcaption>Funcional e Muay Thai</figcaption></figure>
+        <figure class="alta"><img src="./f-leg.jpg" alt="Aluno na cadeira de leg press" loading="lazy"><figcaption>Equipamentos novos</figcaption></figure>
+        <figure><img src="./f-peito.jpg" alt="Aluno treinando peito na máquina" loading="lazy"><figcaption>Musculação</figcaption></figure>
+        <figure><img src="./f-kids.jpg" alt="Professor orientando criança no treino" loading="lazy"><figcaption>Espaço kids</figcaption></figure>
+        <figure><img src="./f-agacha.jpg" alt="Aluna agachando com halter" loading="lazy"><figcaption>Treino orientado</figcaption></figure>
+        <figure><img src="./f-salao.jpg" alt="Salão de musculação" loading="lazy"><figcaption>Salão amplo</figcaption></figure>
       </div>
-      <p class="nota">Algumas imagens são ilustrativas e serão trocadas por fotos das unidades.</p>
+      <h3 class="subtit">Quem treina com você</h3>
+      <div class="equipe">
+        <figure><img src="./f-prof4.jpg" alt="Professora da equipe" loading="lazy"></figure>
+        <figure><img src="./f-prof2.jpg" alt="Professor da equipe" loading="lazy"></figure>
+        <figure><img src="./f-prof1.jpg" alt="Professora da equipe" loading="lazy"></figure>
+        <figure><img src="./f-prof5.jpg" alt="Professor da equipe" loading="lazy"></figure>
+      </div>
       <div class="grade">
         <div><div class="n">17</div><h3>Anos de história</h3><p>A unidade de Piúma está há 17 anos na vida da cidade.</p></div>
         <div><div class="n">1.500+</div><h3>Alunos em Piúma</h3><p>Uma base de alunos que treina com a gente todos os dias.</p></div>
