@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mauro Bôto Sports — Academia em Piúma, Marataízes, Anchieta e Iriri</title>
 <meta name="description" content="Mais que uma academia, um estilo de vida. Escolha sua unidade da Mauro Bôto Sports, veja os planos e fale direto pelo WhatsApp.">
+<link rel="icon" href="./logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +28,8 @@
   header{position:sticky;top:0;z-index:30;background:rgba(11,11,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
   header .wrap{display:flex;align-items:center;gap:1rem;height:62px}
   .marca{font-family:var(--disp);font-weight:900;font-size:1.45rem;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+  .marca{display:inline-flex;align-items:center;gap:.6rem}
+  .marca img{width:40px;height:40px;border-radius:50%;display:block}
   .marca b{color:var(--verm)}
   nav{margin-left:auto;display:flex;gap:1.4rem;font-weight:700;font-size:.9rem}
   nav a{text-decoration:none;color:var(--mut)}
@@ -40,8 +43,15 @@
   @media(max-width:760px){nav{display:none}header .btn{margin-left:auto}}
 
   /* HERO */
-  .hero{padding:3.2rem 0 2.6rem;position:relative}
-  .hero h1{font-weight:900;font-size:clamp(3.4rem,13.5vw,9.6rem)}
+  .hero{padding:2.6rem 0 2.6rem;position:relative}
+  .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:2.4rem;align-items:center}
+  .hero .foto{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;animation:sobe .8s .15s cubic-bezier(.2,.7,.2,1) both}
+  .hero .foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(11,11,12,.85));pointer-events:none}
+  .hero .foto span{position:absolute;left:1rem;right:1rem;bottom:.9rem;z-index:2;font-weight:800;font-size:.85rem}
+  .hero .foto span b{display:block;font:900 2.6rem/1 var(--disp);color:var(--verm2)}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .foto{aspect-ratio:16/10}}
+  .hero h1{font-weight:900;font-size:clamp(3.2rem,10.5vw,7.4rem)}
   .hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:2px var(--txt)}
   .hero h1 .l3{display:block;color:var(--verm)}
   .hero p.sub{max-width:34rem;color:var(--mut);font-size:1.08rem;margin:1.6rem 0 1.6rem}
@@ -89,6 +99,13 @@
   .nota{margin-top:1.2rem;font-size:.82rem;color:var(--mut)}
 
   /* ESTRUTURA */
+  .mosaico{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:.8rem;margin-bottom:1rem}
+  .mosaico figure{position:relative;border-radius:12px;overflow:hidden;min-height:260px;background:var(--s1)}
+  .mosaico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .mosaico figure:hover img{transform:scale(1.04)}
+  .mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;background:linear-gradient(transparent,rgba(11,11,12,.9));font:900 1.5rem/1 var(--disp);text-transform:uppercase}
+  .mosaico .alta{grid-row:span 2}
+  @media(max-width:760px){.mosaico{grid-template-columns:1fr 1fr}.mosaico .alta{grid-row:auto;grid-column:span 2;min-height:300px}}
   .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
   .grade div{background:var(--bg);padding:1.5rem}
   .grade h3{font-size:1.6rem;font-weight:900;margin-bottom:.4rem}
@@ -113,6 +130,12 @@
   .credito-dev a:hover{opacity:1}
   .credito-dev svg{display:block;height:30px;width:auto;flex:none}
 
+  .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+  .passos div{border-top:3px solid var(--verm);padding-top:.9rem}
+  .passos span{font:900 2.4rem/1 var(--disp);color:var(--verm2)}
+  .passos h3{font-size:1.6rem;font-weight:900;margin:.2rem 0}
+  .passos p{color:var(--mut);font-size:.92rem}
+
   /* barra fixa */
   .barra{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(20,20,22,.96);backdrop-filter:blur(10px);border-top:1px solid var(--linha);padding:.7rem 1rem}
   .barra .in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:1rem}
@@ -130,7 +153,7 @@
 
 <header>
   <div class="wrap">
-    <a class="marca" href="#topo">Mauro Bôto <b>Sports</b></a>
+    <a class="marca" href="#topo"><img src="./logo.jpg" alt="" width="40" height="40">Mauro Bôto <b>Sports</b></a>
     <nav>
       <a href="#unidades">Unidades</a>
       <a href="#planos">Planos</a>
@@ -144,6 +167,7 @@
 <main id="topo">
   <div class="hero">
     <div class="wrap">
+    <div>
       <h1>Mais que<span class="l2">uma academia.</span><span class="l3">Estilo de vida.</span></h1>
       <p class="sub">Quatro unidades no sul do Espírito Santo, professor do seu lado em cada exercício e plano que cabe na sua rotina.</p>
       <div class="acoes">
@@ -151,6 +175,8 @@
         <a class="btn ghost" href="#avaliacao">Agendar avaliação física</a>
       </div>
       <div class="pills" id="pillsHero"></div>
+    </div>
+    <div class="foto"><img src="./sala.jpg" alt="Sala de musculação da Mauro Bôto Sports" fetchpriority="high"><span><b>4 unidades</b>Piúma, Marataízes, Anchieta e Iriri</span></div>
     </div>
   </div>
 
@@ -180,6 +206,13 @@
     <div class="wrap">
       <h2 class="tit">O que tem <em>lá dentro</em></h2>
       <p class="lead">Estrutura completa e equipamentos novos chegando todo mês.</p>
+      <div class="mosaico">
+        <figure class="alta"><img src="./equipamentos.jpg" alt="Equipamentos novos" loading="lazy"><figcaption>Equipamentos novos</figcaption></figure>
+        <figure><img src="./professor.jpg" alt="Professor orientando aluno no treino" loading="lazy"><figcaption>Professor do lado</figcaption></figure>
+        <figure><img src="./treinador.jpg" alt="Treinador sorrindo na academia" loading="lazy"><figcaption>Time que acolhe</figcaption></figure>
+        <figure><img src="./equipe.jpg" alt="Professor da equipe na área de treino" loading="lazy"><figcaption>Treino com orientação</figcaption></figure>
+        <figure><img src="./sala.jpg" alt="Sala de musculação" loading="lazy"><figcaption>Sala completa</figcaption></figure>
+      </div>
       <div class="grade">
         <div><div class="n">17</div><h3>Anos de história</h3><p>A unidade de Piúma está há 17 anos na vida da cidade.</p></div>
         <div><div class="n">1.500+</div><h3>Alunos em Piúma</h3><p>Uma base de alunos que treina com a gente todos os dias.</p></div>
@@ -189,6 +222,17 @@
         <div><h3>Kids</h3><p>Espaço e musculação kids nas unidades de Piúma e Anchieta.</p></div>
         <div><h3>Conforto</h3><p>Vestiário, chuveiro, armários e Wi-Fi.</p></div>
         <div><h3>Equipamentos novos</h3><p>Máquinas novas chegando e manutenção feita antes de você chegar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comecar">
+    <div class="wrap">
+      <h2 class="tit">Como <em>começar</em></h2>
+      <div class="passos">
+        <div><span>1</span><h3>Escolha a unidade</h3><p>A mais perto de casa ou do trabalho.</p></div>
+        <div><span>2</span><h3>Agende a avaliação</h3><p>Pelo WhatsApp da unidade, por R$ 40.</p></div>
+        <div><span>3</span><h3>Comece a treinar</h3><p>Treino montado para a sua rotina, com professor do lado.</p></div>
       </div>
     </div>
   </section>
