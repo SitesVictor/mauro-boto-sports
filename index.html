@@ -105,7 +105,7 @@
   .mosaico img{width:100%;height:auto;display:block;transition:transform .5s}
   .mosaico figure:hover img{transform:scale(1.04)}
   .mosaico figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.2rem 1rem .8rem;background:linear-gradient(transparent,rgba(11,11,12,.9));font:900 1.5rem/1 var(--disp);text-transform:uppercase}
-  @media(max-width:760px){.mosaico{display:block;column-count:2;column-gap:.6rem}.mcol{display:contents}.mosaico figure{break-inside:avoid;margin-bottom:.6rem}.mosaico figcaption{font-size:1.1rem;padding:1.6rem .7rem .6rem}}
+  @media(max-width:760px){.mosaico{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:.4rem;scrollbar-width:none}.mosaico::-webkit-scrollbar{display:none}.mcol{display:contents}.mosaico figure{flex:0 0 auto;height:340px;scroll-snap-align:start}.mosaico img{height:100%;width:auto;max-width:none}.mosaico figcaption{font-size:1.1rem;padding:1.6rem .8rem .6rem;white-space:nowrap}}
   .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:12px;overflow:hidden}
   .grade div{background:var(--bg);padding:1.5rem}
   .grade h3{font-size:1.6rem;font-weight:900;margin-bottom:.4rem}
